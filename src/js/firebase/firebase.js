@@ -8,7 +8,8 @@ import {
     push, 
     get,
     child,
-    update
+    update,
+    remove
 }
 from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
@@ -48,7 +49,6 @@ export async function readConfigFbase() {
     const snapshot = await get(
         ref(database,"config")
     );
-
     return snapshot.val();
 }
 
@@ -56,4 +56,8 @@ export async function updateFbase(
     rootNode, data
 ) {
     update( ref(database,`${rootNode}`),data);
+}
+
+export async function deleteFbase(params) {
+    remove(ref(database));
 }

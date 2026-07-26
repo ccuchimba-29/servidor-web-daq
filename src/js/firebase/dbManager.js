@@ -1,10 +1,10 @@
 import { sendConfigFbase,sendRecordFbase,sendDataFbase,readConfigFbase,
-    updateFbase
+    updateFbase,deleteFbase
  } from "./firebase.js";
 
 const dbManager ={
 
-    defaultConfigDb: {
+     defaultConfigDb: {
         config: {
             record_code: "DR1",
             total_records: 1,
@@ -28,7 +28,19 @@ const dbManager ={
         total_records: 0,
     } ,
 
-    async initializeDatabase(){
+    async initilizeDatabase(){
+        let dataBaseConfig = await readConfigFbase();
+        let total_records =  dataBaseConfig.total_records;
+        
+        this.dbConfig.active_record = true;
+        this.dbConfig.current_record = total_records;
+        this.dbConfig.record_code = "DR" + String(total_records);
+        this.dbConfig.total_records = total_records;
+    },
+    
+    async resetDatabase(){
+        await deleteFbase();
+        
         console.log("Config enviada");
         await sendConfigFbase(
             "config",
@@ -37,48 +49,71 @@ const dbManager ={
 
         await sendRecordFbase(
             "info",
-            "DR1",
+            "DR0",
             this.defaultConfigDb.info
         );
 
         await sendDataFbase(
             "data",
-            "DR1",
+            "DR0",
             Date.now(),
             this.defaultConfigDb.initialData
         ); 
     },
     
-    async configureNewRegister(){
+    async configureNewRegister(dataInfo){
         //let total_records = this.dbConfig.total_records;
         let dataBaseConfig = await readConfigFbase();
         let total_records =  dataBaseConfig.total_records;
-        console.log(total_records);
         total_records++;
-
-        updateFbase(
-            "config", 
-            {
-                active_record: true,
-                current_record: total_records,
-                record_code: "DR" + String(total_records),
-                total_records: total_records
-            }
-        );
 
         this.dbConfig.active_record = true;
         this.dbConfig.current_record = total_records;
         this.dbConfig.record_code = "DR" + String(total_records);
         this.dbConfig.total_records = total_records;
-    
+
+        this.updateConfig();
+
+        await sendRecordFbase(
+            "info",
+            this.dbConfig.record_code,
+            dataInfo
+        );
+        
+        await sendDataFbase(
+            "data",
+            this.dbConfig.record_code,
+            Date.now(),
+            [0,0]
+        );
     },
 
     async addRecord(data){
+        let dataBaseConfig = await readConfigFbase();
+        //let total_records =  dataBaseConfig.record_code;
+        //console.log("record_code_addrecord: "+total_records);
+        console.log(data);
+        console.log("record_code:" + this.dbConfig.record_code);
         await sendRecordFbase(
             "info",
             this.dbConfig.record_code,
             data
         );
+    },
+
+    async addData(data){
+        await sendDataFbase(
+            "data",
+            this.dbConfig.record_code,
+            Date.now(),
+            data);
+    },
+
+    async updateConfig(){
+        await updateFbase(
+            "config", 
+            this.dbConfig
+        )
     }
 };
 

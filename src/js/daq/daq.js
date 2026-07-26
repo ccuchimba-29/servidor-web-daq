@@ -35,6 +35,9 @@ document.getElementById("btn_TXT").onclick =  descargarTXT;
 document.getElementById("btn_volver_pagina_web").onclick = confirmacionDeSalir;
 
 
+/**
+ * Inicialización del software
+ */
 iniciarReloj();
 iniciarDatos();
 
@@ -42,6 +45,7 @@ var interval_1_ID;
 var interval_2_ID;
 
 graficaLimpia_1();
+dbManager.initilizeDatabase();
 
 //============Dispositivo=====================//
 
@@ -87,6 +91,7 @@ confirmButton.addEventListener("click",()=>{
     mainChart.setTitle(currentCapture.testName);
 
     if(bandera_iniciar == 0){
+        
         interval_1_ID = window.setInterval(startDataCapture,1000);
     }
     bandera_iniciar = 1;
@@ -122,10 +127,10 @@ restartButton.addEventListener("click", ()=>{
     }
 
     //dbManager.sendConfigData();
+    dbManager.dbConfig.active_record = false;
+    dbManager.updateConfig();
 
 });
-
-
 
 /**
  * Funciones para manejo de "dispositivo"
@@ -170,7 +175,6 @@ function confirmacionDeSalir(){
         }
 }
 
-
 //========Historial==========//
 /* Manejo de bloque de historial 
  * */
@@ -210,10 +214,11 @@ document.getElementById("btn_aceptar_password").addEventListener("click", () => 
     const password = document.getElementById("txt_password").value;
 
     if (password === PASSWORD) {
-
-        document.getElementById("modal_password")
-            .classList.replace("modal_visible", "modal_oculto");
-        dbManager.initializeDatabase();
+        if(confirm("Está a punto de eliminar todos los datos ¿Desea continuar?")){    
+            document.getElementById("modal_password")
+                .classList.replace("modal_visible", "modal_oculto");
+            dbManager.resetDatabase();
+        }
 
     } else {
 
@@ -234,13 +239,15 @@ const testButton = document.getElementById("btn_prueba");
 
 testButton.addEventListener("click", ()=>{
 
+    const initialData = [22,22,22,22,22,22,22,22,22,22,22,22];
     const dataInfo = {
         device_code: "DD2",
         operator_name: "ccuchimba",
-        start_date = Date.now(),
-        test_name = "Prueba 1",
-        test_notes = "observaciones de prueba"
+        start_date: Date.now(),
+        test_name: "Prueba 1",
+        test_notes: "observaciones de prueba"
     }
 
-    //dbManager.configureNewRegister();
+    //dbManager.configureNewRegister(dataInfo);
+    //dbManager.addData(initialData);
 });
