@@ -1,5 +1,5 @@
 import { sendConfigFbase,sendRecordFbase,sendDataFbase,readConfigFbase,
-    updateFbase,deleteFbase
+    updateFbase,deleteFbase, getDataFbase
  } from "./firebase.js";
 
 const dbManager ={
@@ -84,7 +84,7 @@ const dbManager ={
             "data",
             this.dbConfig.record_code,
             Date.now(),
-            [0,0]
+            [0,0,0,0,0,0,0,0,0,0,0,0]
         );
     },
 
@@ -114,6 +114,40 @@ const dbManager ={
             "config", 
             this.dbConfig
         )
+    },
+
+    async readData(value){
+        //const data2;
+        const data = await getDataFbase(value)
+        
+        const data2 = this.cargarHistorialParaDescarga(data);
+        return data2;
+    },
+
+    
+    cargarHistorialParaDescarga(datosFirebase) {
+
+    const miArreglodeObjetos = [];
+
+    Object.keys(datosFirebase)
+        .sort()
+        .forEach(timestamp => {
+
+            const fecha = new Date(Number(timestamp));
+
+            const objeto = {
+                Fecha: fecha.toLocaleDateString("es-CO"),
+                Hora: fecha.toLocaleTimeString("es-CO", { hour12: false })
+            };
+
+            for (let i = 0; i < 12; i++) {
+                objeto[`Sensor_${i + 1}`] = datosFirebase[timestamp][i];
+            }
+
+            miArreglodeObjetos.push(objeto);
+        });
+
+        return miArreglodeObjetos;
     }
 };
 

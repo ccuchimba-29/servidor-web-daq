@@ -19,6 +19,7 @@ import historyPanel from "./historyPanel.js";
 import mainChart from "./chartManager.js"
 import currentCapture from "./currentTest.js";
 import dbManager from "../firebase/dbManager.js";
+import datosRandom from "../modules/datos_aleatorios.js";
 
 //Declaracion de variables
 //Estas variables contienen la información de los botones iniciar, detener y reiniciar
@@ -90,8 +91,16 @@ confirmButton.addEventListener("click",()=>{
 
     mainChart.setTitle(currentCapture.testName);
 
+    const dataInfo = {
+        device_code: "DD2",
+        operator_name: operatorName,
+        start_date: Date.now(),
+        test_name: testName,
+        test_notes: testNotes
+    }
+
     if(bandera_iniciar == 0){
-        
+        dbManager.configureNewRegister(dataInfo);
         interval_1_ID = window.setInterval(startDataCapture,1000);
     }
     bandera_iniciar = 1;
@@ -136,7 +145,9 @@ restartButton.addEventListener("click", ()=>{
  * Funciones para manejo de "dispositivo"
  */
 export function startDataCapture(){
-    iniciarGrafica_1();
+    var randomValues = datosRandom();  
+    iniciarGrafica_1(randomValues);
+    dbManager.addData(randomValues);
 }
 
 //============Guardar=====================//
@@ -250,4 +261,6 @@ testButton.addEventListener("click", ()=>{
 
     //dbManager.configureNewRegister(dataInfo);
     //dbManager.addData(initialData);
+    const testData = dbManager.readData("DR4");
+    console.log(testData);
 });

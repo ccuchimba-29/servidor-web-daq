@@ -90,12 +90,12 @@ config = {
 
 let arraySensor=[12.4,8.9,67.8,87.5,10.7,19.6];
 
-export function iniciarGrafica_1(){
+export function iniciarGrafica_1(values){
     contador = contador + 1;
-    var randomValues = datosRandom();  
-    plotData(randomValues,contador);
-    showSensorValues(randomValues, contador);
-    cargarArregloDeObjetosADescargar(randomValues);
+    //var randomValues = datosRandom();  
+    plotData(values,contador);
+    showSensorValues(values, contador);
+    cargarArregloDeObjetosADescargar(values);
     
 }
 export function detenerGrafica_1(){

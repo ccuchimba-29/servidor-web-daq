@@ -61,3 +61,18 @@ export async function updateFbase(
 export async function deleteFbase(params) {
     remove(ref(database));
 }
+
+export async function getDataFbase(recordCode) {
+    const snapshot = await get(ref(database, `data/${recordCode}`));
+    let numeroData = snapshot.size;
+    if (snapshot.exists()) {
+        console.log("con datos leidos");
+        console.log(numeroData);
+        return snapshot.val();
+        
+    }else{
+        return null;
+        console.log("sin datos leidos");
+    }
+    
+}
