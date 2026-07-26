@@ -128,7 +128,7 @@ export function cargarArregloDeObjetosADescargar(values) {
 
     miArreglodeObjetos.push(objeto);
 
-    console.log(miArreglodeObjetos);
+    //console.log(miArreglodeObjetos);
 }
 
 

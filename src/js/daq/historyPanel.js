@@ -13,6 +13,7 @@ const historyPanel = {
         document.getElementById("panel_historial");
     }
 
+    
 }
 
 

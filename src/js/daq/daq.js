@@ -20,6 +20,7 @@ import mainChart from "./chartManager.js"
 import currentCapture from "./currentTest.js";
 import dbManager from "../firebase/dbManager.js";
 import datosRandom from "../modules/datos_aleatorios.js";
+import exportManager from "./exportManager.js";
 
 //Declaracion de variables
 //Estas variables contienen la información de los botones iniciar, detener y reiniciar
@@ -71,7 +72,7 @@ cancelButton.addEventListener("click",()=>{
     modal.classList.remove("modal_visible");
     modal.classList.add("modal_oculto");
 });
-
+/*
 confirmButton.addEventListener("click",()=>{
 
     let operatorName = document.getElementById("nombre_operador").value;
@@ -85,6 +86,7 @@ confirmButton.addEventListener("click",()=>{
     console.log(currentCapture.operator);
     console.log(currentCapture.testName);
     console.log(currentCapture.testNotes);
+
 
     modal.classList.remove("modal_visible");
     modal.classList.add("modal_oculto");
@@ -103,6 +105,46 @@ confirmButton.addEventListener("click",()=>{
         dbManager.configureNewRegister(dataInfo);
         interval_1_ID = window.setInterval(startDataCapture,1000);
     }
+    bandera_iniciar = 1;
+    bandera_detener = 0;
+});
+*/
+
+confirmButton.addEventListener("click", () => {
+
+    const operatorInput = document.getElementById("nombre_operador");
+    const testInput = document.getElementById("nombre_prueba");
+    const notesInput = document.getElementById("observaciones");
+
+    if (!operatorInput.reportValidity()) return;
+    if (!testInput.reportValidity()) return;
+
+    const operatorName = operatorInput.value.trim();
+    const testName = testInput.value.trim();
+    const testNotes = notesInput.value.trim();
+
+    currentCapture.operator = operatorName;
+    currentCapture.testName = testName;
+    currentCapture.testNotes = testNotes;
+
+    modal.classList.remove("modal_visible");
+    modal.classList.add("modal_oculto");
+
+    mainChart.setTitle(currentCapture.testName);
+
+    const dataInfo = {
+        device_code: "DD2",
+        operator_name: operatorName,
+        start_date: Date.now(),
+        test_name: testName,
+        test_notes: testNotes
+    };
+
+    if (bandera_iniciar === 0) {
+        dbManager.configureNewRegister(dataInfo);
+        interval_1_ID = window.setInterval(startDataCapture, 1000);
+    }
+
     bandera_iniciar = 1;
     bandera_detener = 0;
 });
@@ -205,17 +247,12 @@ btnHistorial.addEventListener("click",()=>{
 
 
 document.addEventListener("keydown", (e) => {
-
     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "r") {
-
         e.preventDefault();
-
         document.getElementById("modal_password")
             .classList.replace("modal_oculto", "modal_visible");
-
         document.getElementById("txt_password").focus();
     }
-
 });
 
 const PASSWORD = "reset";
@@ -248,7 +285,7 @@ document.getElementById("btn_cancelar_password").addEventListener("click", () =>
 
 const testButton = document.getElementById("btn_prueba");
 
-testButton.addEventListener("click", ()=>{
+testButton.addEventListener("click",async ()=>{
 
     const initialData = [22,22,22,22,22,22,22,22,22,22,22,22];
     const dataInfo = {
@@ -261,6 +298,7 @@ testButton.addEventListener("click", ()=>{
 
     //dbManager.configureNewRegister(dataInfo);
     //dbManager.addData(initialData);
-    const testData = dbManager.readData("DR4");
+    const testData = await dbManager.readData("DR4");
     console.log(testData);
+    exportManager.exportCSV("PruebaExport1", testData);
 });
