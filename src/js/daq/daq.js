@@ -211,8 +211,6 @@ document.addEventListener("click", async (e) => {
     const recordCode = e.target.dataset.id;
     const testName = e.target.dataset.testName;
     const testData = await dbManager.readData(recordCode);
-    //const testData = await dbManager.readData("DR4");
-    //console.log(testData);
     exportManager.exportCSV(recordCode, testData);
 
 });
