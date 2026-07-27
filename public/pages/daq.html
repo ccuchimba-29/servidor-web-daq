@@ -38,26 +38,34 @@
 
             <div class="contenedor_historial">
                 <h3>Historial</h3>
-                <button id="btn_historial" class="btn">Historial</button>
+                <button id="btn_historial" class="btn">Abrir historial</button>
             </div>
             
         </div>
         
+        <!--Contenedor de historial en la base de datos-->
 
         <div id="panel_historial" class="panel_historial oculto">
-            <h2>Historial de capturas</h2>
-            <div class="captura">
-                <h4>Prueba 01</h4>
-                <p>Fecha: 14/06/2026</p>
-                <p>Sensores: 12</p>
-                <p>Muestras: 5000</p>
-                <button class="btn">
-                    Abrir
-                </button>
-                <button class="btn">
-                    Descargar
-                </button>
+
+            <div class="cabecera_historial">
+                <h2>Historial de capturas</h2>
             </div>
+
+            <table id="tabla_historial">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Fecha</th>
+                        <th>Prueba</th>
+                        <th>Operador</th>
+                        <th>CSV</th>
+                    </tr>
+                </thead>
+
+                <tbody id="contenido_historial">
+                </tbody>
+            </table>
+
         </div>
 
         <!--Contenedor de infromación en tiempo real-->

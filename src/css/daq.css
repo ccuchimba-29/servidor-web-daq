@@ -134,6 +134,88 @@ main {
     display:none;
 }
 
+.panel_historial{
+    width:100%;
+    background:#ffffff;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    margin:20px 0;
+    padding:20px;
+    box-sizing:border-box;
+}
+
+.oculto{
+    display:none;
+}
+
+.cabecera_historial{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.cabecera_historial h2{
+    margin:0;
+    color:#1f2937;
+}
+
+#btn_cerrar_historial{
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:8px;
+    background:#ef4444;
+    color:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+#btn_cerrar_historial:hover{
+    background:#dc2626;
+}
+
+#tabla_historial{
+    width:100%;
+    border-collapse:collapse;
+}
+
+#tabla_historial thead{
+    background:#1e40af;
+    color:white;
+}
+
+#tabla_historial th,
+#tabla_historial td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #d1d5db;
+}
+
+#tabla_historial tbody tr:nth-child(even){
+    background:#f8fafc;
+}
+
+#tabla_historial tbody tr:hover{
+    background:#e0f2fe;
+}
+
+.btn_csv{
+    padding:6px 14px;
+    border:none;
+    border-radius:6px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn_csv:hover{
+    background:#1d4ed8;
+}
+
+
+
 
 
 /* Botones */

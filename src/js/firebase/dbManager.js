@@ -1,5 +1,5 @@
 import { sendConfigFbase,sendRecordFbase,sendDataFbase,readConfigFbase,
-    updateFbase,deleteFbase, getDataFbase
+    updateFbase,deleteFbase, getDataFbase, getInfoFbase
  } from "./firebase.js";
 
 const dbManager ={
@@ -118,8 +118,7 @@ const dbManager ={
 
     async readData(value){
         //const data2;
-        const data = await getDataFbase(value)
-        
+        const data = await getDataFbase(value);
         const data2 = this.cargarHistorialParaDescarga(data);
         return data2;
     },
@@ -148,6 +147,11 @@ const dbManager ={
         });
 
         return miArreglodeObjetos;
+    },
+
+    async readInfo(){
+        const dataInfo = await getInfoFbase();
+        return dataInfo;
     }
 };
 

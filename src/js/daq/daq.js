@@ -72,43 +72,7 @@ cancelButton.addEventListener("click",()=>{
     modal.classList.remove("modal_visible");
     modal.classList.add("modal_oculto");
 });
-/*
-confirmButton.addEventListener("click",()=>{
 
-    let operatorName = document.getElementById("nombre_operador").value;
-    let testName = document.getElementById("nombre_prueba").value;
-    let testNotes = document.getElementById("observaciones").value;
-
-    currentCapture.operator = operatorName;
-    currentCapture.testName = testName;
-    currentCapture.testNotes = testNotes;
-
-    console.log(currentCapture.operator);
-    console.log(currentCapture.testName);
-    console.log(currentCapture.testNotes);
-
-
-    modal.classList.remove("modal_visible");
-    modal.classList.add("modal_oculto");
-
-    mainChart.setTitle(currentCapture.testName);
-
-    const dataInfo = {
-        device_code: "DD2",
-        operator_name: operatorName,
-        start_date: Date.now(),
-        test_name: testName,
-        test_notes: testNotes
-    }
-
-    if(bandera_iniciar == 0){
-        dbManager.configureNewRegister(dataInfo);
-        interval_1_ID = window.setInterval(startDataCapture,1000);
-    }
-    bandera_iniciar = 1;
-    bandera_detener = 0;
-});
-*/
 
 confirmButton.addEventListener("click", () => {
 
@@ -237,7 +201,20 @@ historyPanel.initialize();
 const btnHistorial = document.getElementById("btn_historial");
 
 btnHistorial.addEventListener("click",()=>{
-    historyPanel.open();
+    historyPanel.toggle();
+    historyPanel.writeHistoryInfo();
+});
+
+document.addEventListener("click", async (e) => {
+
+    if (!e.target.classList.contains("btn_csv")) return;
+    const recordCode = e.target.dataset.id;
+    const testName = e.target.dataset.testName;
+    const testData = await dbManager.readData(recordCode);
+    //const testData = await dbManager.readData("DR4");
+    //console.log(testData);
+    exportManager.exportCSV(recordCode, testData);
+
 });
 
 
@@ -298,7 +275,8 @@ testButton.addEventListener("click",async ()=>{
 
     //dbManager.configureNewRegister(dataInfo);
     //dbManager.addData(initialData);
-    const testData = await dbManager.readData("DR4");
-    console.log(testData);
-    exportManager.exportCSV("PruebaExport1", testData);
+    //const testData = await dbManager.readData("DR4");
+    //console.log(testData);
+    //exportManager.exportCSV("PruebaExport1", testData);
+    historyPanel.writeHistoryInfo();
 });

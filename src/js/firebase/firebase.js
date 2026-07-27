@@ -76,3 +76,13 @@ export async function getDataFbase(recordCode) {
     }
     
 }
+
+export async function getInfoFbase() {
+    const snapshot = await get(ref(database, "info"));
+
+    if (snapshot.exists()) {
+        return snapshot.val();
+    }
+
+    return {};
+}
