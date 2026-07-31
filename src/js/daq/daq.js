@@ -21,6 +21,7 @@ import currentCapture from "./currentTest.js";
 import dbManager from "../firebase/dbManager.js";
 import datosRandom from "../modules/datos_aleatorios.js";
 import exportManager from "./exportManager.js";
+import device from "./deviceManager.js";
 
 //Declaracion de variables
 //Estas variables contienen la información de los botones iniciar, detener y reiniciar
@@ -48,6 +49,7 @@ var interval_2_ID;
 
 graficaLimpia_1();
 dbManager.initilizeDatabase();
+device.initializePanel();
 
 //============Dispositivo=====================//
 

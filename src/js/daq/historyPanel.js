@@ -22,9 +22,6 @@ const historyPanel = {
         const dataInfo = await dbManager.readInfo();
         Object.keys(dataInfo).forEach(recordCode =>{
             const register = dataInfo[recordCode];
-            //console.log(recordCode);
-            //console.log(register.operator_name);
-            //console.log(register.test_name);
         });
 
         const tbody = document.getElementById("contenido_historial");
