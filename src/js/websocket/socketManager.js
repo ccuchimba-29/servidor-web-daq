@@ -1,18 +1,25 @@
-const websocket = {
-    server: new WebSocket("ws://esp32-daq.local:81"),
+import device from "../daq/deviceManager.js";
 
+const websocket = {
+    server:null,
+    
+    status: null,
+    name:null,
     data:[],
 
     init(){
-        socket.onopen = () => {
+        this.server =  new WebSocket("ws://esp32-daq.local:81");
+        this.server.onopen = () => {
             console.log("Conectado al ESP32");
+            
         };
         
-        socket.onclose = () => {
+        this.server.onclose = () => {
             console.log("Desconectado");
+            device.status.textContent = "Desconectado";
         };
 
-        socket.onmessage = (event) => {
+        this.server.onmessage = (event) => {
             let messageEsp = event.data;
             let messageJson;
 
@@ -20,6 +27,11 @@ const websocket = {
                 try {
                     messageJson = JSON.parse(messageEsp);
                     this.data = messageJson.temperatures;
+                    this.name = messageJson.device;
+
+                    device.status.textContent = "Conectado";
+                    device.name.textContent = this.name;
+
                 } catch (error) {
                 }
             }
@@ -27,9 +39,18 @@ const websocket = {
             console.log(messageEsp);
             console.log(messageJson);
             console.log(this.data);
+            console.log("device: "+ messageJson.device);
         };
+    },
+
+    close(){
+        this.server.close();
+    },
+
+    getMessage(){
+        return this.data;
     }
 
 };
 
-export default socket;
+export default websocket;

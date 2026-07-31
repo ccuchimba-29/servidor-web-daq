@@ -1,3 +1,5 @@
+import websocket from "../websocket/socketManager.js";
+
 const device = {
     connectButton: null,
     disconnectButton: null,
@@ -12,13 +14,20 @@ const device = {
 
         this.connectButton.addEventListener("click", ()=>{
             console.log("oprimió conectar");
+            websocket.init();
+            
         });
 
         this.disconnectButton.addEventListener("click", ()=>{
             console.log("oprimió desconectar");
+            websocket.close();
         });
 
     },
+
+    updatePanel(){
+        this.status.textContent = device.status;
+    }
 
 
 };
