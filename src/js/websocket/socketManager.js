@@ -31,7 +31,7 @@ const websocket = {
 
                     device.status.textContent = "Conectado";
                     device.name.textContent = this.name;
-                    
+
 
                 } catch (error) {
                 }
@@ -40,7 +40,12 @@ const websocket = {
             console.log(messageEsp);
             console.log(messageJson);
             console.log(this.data);
-            console.log("device: "+ messageJson.device);
+            try{
+                console.log("device: "+ messageJson.device);
+            }catch{
+                console.warn("device");
+            };
+            
         };
     },
 
