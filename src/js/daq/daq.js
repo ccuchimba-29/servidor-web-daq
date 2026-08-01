@@ -22,6 +22,7 @@ import dbManager from "../firebase/dbManager.js";
 import datosRandom from "../modules/datos_aleatorios.js";
 import exportManager from "./exportManager.js";
 import device from "./deviceManager.js";
+import websocket from "../websocket/socketManager.js";
 
 //Declaracion de variables
 //Estas variables contienen la información de los botones iniciar, detener y reiniciar
@@ -153,9 +154,13 @@ restartButton.addEventListener("click", ()=>{
  * Funciones para manejo de "dispositivo"
  */
 export function startDataCapture(){
-    var randomValues = datosRandom();  
-    iniciarGrafica_1(randomValues);
-    dbManager.addData(randomValues);
+    //var randomValues = datosRandom(); 
+    //iniciarGrafica_1(randomValues);
+    //dbManager.addData(randomValues);
+    
+    var values = websocket.data; 
+    iniciarGrafica_1(values);
+    dbManager.addData(values);
 }
 
 //============Guardar=====================//
