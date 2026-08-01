@@ -100,7 +100,8 @@ confirmButton.addEventListener("click", () => {
     mainChart.setTitle(currentCapture.testName);
 
     const dataInfo = {
-        device_code: "DD2",
+        //device_code: "DD2",
+        device_code: websocket.name,
         operator_name: operatorName,
         start_date: Date.now(),
         test_name: testName,
@@ -251,9 +252,7 @@ document.getElementById("btn_aceptar_password").addEventListener("click", () => 
         }
 
     } else {
-
         alert("Contraseña incorrecta");
-
     }
 
 });
