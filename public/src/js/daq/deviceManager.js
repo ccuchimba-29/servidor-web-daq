@@ -3,24 +3,34 @@ import websocket from "../websocket/socketManager.js";
 const device = {
     connectButton: null,
     disconnectButton: null,
+    statusButton: null,
     status: null,
     name: null,
 
+
     initializePanel() {
+
         this.connectButton = document.getElementById("btn_conectar");
         this.disconnectButton = document.getElementById("btn_desconectar");
         this.status = document.getElementById("estado_dispositivo");
         this.name = document.getElementById("nombre_dispositivo");
 
-        this.connectButton.addEventListener("click", ()=>{
-            console.log("oprimió conectar");
+        this.statusButton = 0;
+
+        this.connectButton.addEventListener("click", () => {
+
+            this.statusButton = 1;
+
             websocket.init();
-            
+
         });
 
-        this.disconnectButton.addEventListener("click", ()=>{
-            console.log("oprimió desconectar");
+        this.disconnectButton.addEventListener("click", () => {
+
+            this.statusButton = 0;
+
             websocket.close();
+
         });
 
     },
@@ -31,4 +41,5 @@ const device = {
 
 
 };
+
 export default device;

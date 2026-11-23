@@ -66,9 +66,12 @@ const modal = document.getElementById("modal_captura");
 const cancelButton = document.getElementById("btn_cancelar");
 const confirmButton = document.getElementById("btn_confirmar");
 
+
 startButton.addEventListener("click",()=>{
+
     modal.classList.remove("modal_oculto");
     modal.classList.add("modal_visible");
+    
 });
 
 cancelButton.addEventListener("click",()=>{
@@ -110,7 +113,7 @@ confirmButton.addEventListener("click", () => {
 
     if (bandera_iniciar === 0) {
         dbManager.configureNewRegister(dataInfo);
-        interval_1_ID = window.setInterval(startDataCapture, 1000);
+        interval_1_ID = window.setInterval(startDataCapture, 5000);
     }
 
     bandera_iniciar = 1;
@@ -264,7 +267,7 @@ document.getElementById("btn_cancelar_password").addEventListener("click", () =>
 
 });
 
-const testButton = document.getElementById("btn_prueba");
+/*const testButton = document.getElementById("btn_prueba");
 
 testButton.addEventListener("click",async ()=>{
 
@@ -283,4 +286,4 @@ testButton.addEventListener("click",async ()=>{
     //console.log(testData);
     //exportManager.exportCSV("PruebaExport1", testData);
     historyPanel.writeHistoryInfo();
-});
+});*/
