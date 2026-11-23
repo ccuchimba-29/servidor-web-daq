@@ -18,19 +18,14 @@ const device = {
         this.statusButton = 0;
 
         this.connectButton.addEventListener("click", () => {
-
             this.statusButton = 1;
-
             websocket.init();
 
         });
 
         this.disconnectButton.addEventListener("click", () => {
-
             this.statusButton = 0;
-
             websocket.close();
-
         });
 
     },

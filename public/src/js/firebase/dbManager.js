@@ -4,7 +4,7 @@ import { sendConfigFbase,sendRecordFbase,sendDataFbase,readConfigFbase,
 
 const dbManager ={
 
-     defaultConfigDb: {
+    defaultConfigDb: {
         config: {
             record_code: "DR1",
             total_records: 1,
@@ -114,6 +114,13 @@ const dbManager ={
             "config", 
             this.dbConfig
         )
+    },
+
+    async hideRecord(recordCode) {
+        await updateFbase(
+            `info/${recordCode}`,
+            { visible: false }
+        );
     },
 
     async readData(value){
