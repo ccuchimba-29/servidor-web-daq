@@ -93,11 +93,14 @@ const websocket = {
                     this.data[5] = original[5]-0.4;
                     this.data[6] = original[6];
                     this.data[7] = original[7];
-                    this.data[8] = original[11];
+                    this.data[8] = original[10];
                     this.data[9] = 0;
                     this.data[10] = 0;
                     this.data[11] = 0;
 
+                    this.data = this.data.map(value => Number(value.toFixed(2)));
+
+                    
 
                     this.name = messageJson.device;
                     device.status.textContent = "Conectado";
